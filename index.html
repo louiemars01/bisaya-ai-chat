@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bisaya AI Chat Assistant</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: #f5f6fa;
+      margin: 0;
+    }
+    .chatbox {
+      width: 400px;
+      max-width: 90%;
+      background: #fff;
+      border-radius: 15px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      padding: 20px;
+    }
+    .chatbox h2 {
+      text-align: center;
+      color: #333;
+    }
+    #chat {
+      height: 300px;
+      overflow-y: auto;
+      border: 1px solid #eee;
+      padding: 10px;
+      margin-bottom: 10px;
+      border-radius: 10px;
+      background: #fafafa;
+    }
+    .user { color: #007bff; font-weight: 600; }
+    .bot { color: #2f3640; margin: 5px 0; }
+    input {
+      width: 80%;
+      padding: 8px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+    button {
+      width: 18%;
+      padding: 8px;
+      background: #007bff;
+      color: #fff;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    button:hover { background: #0056b3; }
+  </style>
+</head>
+<body>
+  <div class="chatbox">
+    <h2>💬 Bisaya AI Chat Assistant</h2>
+    <div id="chat"></div>
+    <input type="text" id="userInput" placeholder="Type your message..." />
+    <button onclick="sendMessage()">Send</button>
+  </div>
+
+  <script>
+    async function sendMessage() {
+      const input = document.getElementById('userInput');
+      const chat = document.getElementById('chat');
+      const message = input.value.trim();
+      if (!message) return;
+
+      chat.innerHTML += `<p class="user">You: ${message}</p>`;
+      input.value = '';
+
+      const response = await fetch("/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ message })
+      });
+
+      const data = await response.json();
+      const reply = data?.choices?.[0]?.message?.content || "Wala koy reply karon, Boss 😅";
+      chat.innerHTML += `<p class="bot"><b>Bisaya AI:</b> ${reply}</p>`;
+      chat.scrollTop = chat.scrollHeight;
+    }
+  </script>
+</body>
+</html>
