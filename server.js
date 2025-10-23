@@ -30,8 +30,10 @@ app.post("/chat", async (req, res) => {
         { role:"user", content: message }
       ]
     })
-  });
-  res.json(await r.json());
+  });const data = await r.json();
+console.log("🔍 OpenAI reply:", data);
+res.json(data);
 });
 
 app.listen(3000, ()=>console.log("✅ Server on :3000"));
+
